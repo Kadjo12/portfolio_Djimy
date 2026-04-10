@@ -1,0 +1,73 @@
+---
+interface Props {
+  lines: string[];
+  speed?: number;
+  class?: string;
+}
+
+const { lines, speed = 60, class: className = '' } = Astro.props;
+const id = `terminal-${Math.random().toString(36).substr(2, 9)}`;
+---
+
+<div class={`font-mono ${className}`} id={id} aria-live="polite">
+  <span class="terminal-line"></span>
+  <span class="terminal-cursor-span" style="color: var(--color-primary);">█</span>
+</div>
+
+<script define:vars={{ lines, speed, id }}>
+  const container = document.getElementById(id);
+  if (!container) return;
+
+  const lineEl = container.querySelector('.terminal-line');
+  const cursor = container.querySelector('.terminal-cursor-span');
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (prefersReduced) {
+    // Show all lines immediately without animation
+    if (lineEl) lineEl.textContent = lines[lines.length - 1];
+    return;
+  }
+
+  let lineIndex = 0;
+  let charIndex = 0;
+  let isDeleting = false;
+  let pause = false;
+
+  const type = () => {
+    if (pause) return;
+
+    const currentLine = '> ' + lines[lineIndex];
+
+    if (!isDeleting) {
+      if (lineEl) lineEl.textContent = currentLine.slice(0, charIndex + 1);
+      charIndex++;
+
+      if (charIndex === currentLine.length) {
+        pause = true;
+        setTimeout(() => {
+          pause = false;
+          isDeleting = true;
+        }, 2000);
+        return;
+      }
+    } else {
+      if (lineEl) lineEl.textContent = currentLine.slice(0, charIndex - 1);
+      charIndex--;
+
+      if (charIndex === 0) {
+        isDeleting = false;
+        lineIndex = (lineIndex + 1) % lines.length;
+      }
+    }
+  };
+
+  // Blink cursor
+  let cursorVisible = true;
+  setInterval(() => {
+    cursorVisible = !cursorVisible;
+    if (cursor) cursor.style.opacity = cursorVisible ? '1' : '0';
+  }, 500);
+
+  setInterval(type, isDeleting ? speed / 2 : speed);
+</script>

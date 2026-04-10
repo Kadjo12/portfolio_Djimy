@@ -1,0 +1,94 @@
+---
+const navLinks = [
+  { href: '#about', label: 'À propos' },
+  { href: '#projects', label: 'Projets' },
+  { href: '#experience', label: 'Expériences' },
+  { href: '#certifications', label: 'Certifications' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+
+<nav aria-label="Navigation principale">
+  <ul class="hidden md:flex items-center gap-6" role="list">
+    {navLinks.map((link, i) => (
+      <li>
+        <a
+          href={link.href}
+          class="font-mono text-sm text-text-muted hover:text-primary transition-colors duration-200 relative group"
+        >
+          <span class="text-primary opacity-60 mr-1">0{i + 1}.</span>
+          {link.label}
+          <span class="absolute -bottom-0.5 left-0 w-0 h-px bg-primary transition-all duration-300 group-hover:w-full"></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <!-- Mobile menu button -->
+  <button
+    id="mobile-menu-btn"
+    class="md:hidden p-2 text-primary border border-primary/30 rounded hover:border-primary transition-colors"
+    aria-label="Ouvrir le menu"
+    aria-expanded="false"
+    aria-controls="mobile-menu"
+  >
+    <svg id="menu-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+    </svg>
+    <svg id="close-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+    </svg>
+  </button>
+</nav>
+
+<!-- Mobile menu -->
+<div
+  id="mobile-menu"
+  class="hidden md:hidden fixed inset-0 z-40 bg-bg-deep/95 backdrop-blur-sm flex-col items-center justify-center"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Menu mobile"
+>
+  <ul class="flex flex-col items-center gap-8" role="list">
+    {navLinks.map((link, i) => (
+      <li>
+        <a
+          href={link.href}
+          class="font-mono text-xl text-text-main hover:text-primary transition-colors duration-200 mobile-nav-link"
+        >
+          <span class="text-primary mr-2">0{i + 1}.</span>
+          {link.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const menuIcon = document.getElementById('menu-icon');
+  const closeIcon = document.getElementById('close-icon');
+
+  const toggle = (open: boolean) => {
+    menu?.classList.toggle('hidden', !open);
+    menu?.classList.toggle('flex', open);
+    menuIcon?.classList.toggle('hidden', open);
+    closeIcon?.classList.toggle('hidden', !open);
+    btn?.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+
+  btn?.addEventListener('click', () => {
+    const isOpen = !menu?.classList.contains('hidden');
+    toggle(!isOpen);
+  });
+
+  document.querySelectorAll('.mobile-nav-link').forEach(link => {
+    link.addEventListener('click', () => toggle(false));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') toggle(false);
+  });
+</script>

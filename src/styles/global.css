@@ -1,0 +1,130 @@
+@import './theme.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--navy);
+    color: var(--text);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: var(--navy);
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  a {
+    color: var(--accent-light);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  a:hover {
+    color: white;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@layer components {
+  /* Boutons */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-6 py-3 font-sans text-sm font-medium rounded-md;
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-light);
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-6 py-3 font-sans text-sm font-medium rounded-md;
+    background: transparent;
+    color: var(--accent-light);
+    border: 1px solid var(--border);
+    transition: all 0.2s ease;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+
+  /* Section headers */
+  .section-tag {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent-light);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.6rem, 3vw, 2rem);
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 2.5rem;
+  }
+
+  .section-title span {
+    color: var(--accent-light);
+  }
+
+  /* Card */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+  }
+
+  /* Tag / Badge */
+  .tag {
+    padding: 0.2rem 0.55rem;
+    background: rgba(46,134,171,0.08);
+    border: 1px solid rgba(46,134,171,0.2);
+    border-radius: 4px;
+    font-size: 0.72rem;
+    color: var(--accent-light);
+    font-family: var(--font-mono);
+    display: inline-block;
+  }
+
+  /* Divider */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+}

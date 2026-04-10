@@ -1,0 +1,55 @@
+---
+---
+
+<hr class="divider" />
+
+<section id="projects" class="fade-in" style="padding:5rem 4rem;max-width:1100px;margin:0 auto;">
+  <div class="section-tag">// 04 — Projets</div>
+  <h2 class="section-title">Réalisations techniques</h2>
+
+  <div class="cta-projets">
+    <p>
+      12 projets en Administration Systèmes, Cybersécurité, Support IT et Cloud<br>
+      avec documentation PDF disponible pour chaque projet.
+    </p>
+    <a href="/projets" class="btn-primary-link">Voir tous mes projets →</a>
+  </div>
+</section>
+
+<style>
+  .cta-projets {
+    text-align: center;
+    padding: 3rem;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .cta-projets p {
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+  .btn-primary-link {
+    padding: 0.75rem 1.75rem;
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary-link:hover {
+    background: var(--accent-light);
+    color: #ffffff;
+    transform: translateY(-1px);
+  }
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+  @media (max-width: 768px) {
+    section { padding: 3rem 1.5rem; }
+  }
+</style>

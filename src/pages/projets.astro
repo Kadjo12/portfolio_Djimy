@@ -1,0 +1,506 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Projets — Djimy Romaric DONKENG KADJO"
+  description="12 projets en Administration Systèmes, Cybersécurité, Support IT et Cloud."
+>
+
+<div class="page">
+  <div class="section-tag">// Réalisations techniques</div>
+  <h1 class="page-title">Mes projets</h1>
+  <p class="section-desc">Projets réalisés dans le cadre de mes formations et expériences professionnelles en administration systèmes, cybersécurité et support IT.</p>
+
+  <div class="admin-bar">
+    <button class="btn-admin" id="adminBtn" onclick="toggleAdmin()">⚙ Mode admin</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="filterProjects('all', this)">Tous</button>
+    <button class="tab" onclick="filterProjects('sys', this)">Admin Systèmes</button>
+    <button class="tab" onclick="filterProjects('cyber', this)">Cybersécurité</button>
+    <button class="tab" onclick="filterProjects('support', this)">Support IT</button>
+    <button class="tab" onclick="filterProjects('cloud', this)">Cloud & DevOps</button>
+  </div>
+
+  <div class="projects-grid" id="projectsGrid"></div>
+</div>
+
+<!-- MODAL MOT DE PASSE -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <h3>🔐 Accès administrateur</h3>
+    <p>Entrez votre mot de passe pour gérer les documents PDF.</p>
+    <input type="password" id="passwordInput" placeholder="Mot de passe..." />
+    <div class="modal-error" id="authError">Mot de passe incorrect. Réessayez.</div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal()">Annuler</button>
+      <button class="btn-confirm" onclick="checkPassword()">Valider</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PDF PLEIN ÉCRAN -->
+<div class="pdf-modal-overlay" id="pdfModal">
+  <div class="pdf-modal-bar">
+    <span class="pdf-modal-title" id="pdfModalTitle">Document</span>
+    <button class="btn-close-pdf" onclick="closePdfModal()">Fermer</button>
+  </div>
+  <iframe id="pdfFrame" src=""></iframe>
+</div>
+
+</BaseLayout>
+
+<style>
+  .page { max-width: 1100px; margin: 0 auto; padding: 2rem 4rem 4rem; }
+  .page-title { font-size: 2rem; font-weight: 600; color: white; margin-bottom: 0.75rem; }
+  .section-desc { color: var(--text-muted); font-weight: 300; margin-bottom: 3rem; max-width: 620px; line-height: 1.8; }
+
+  .admin-bar { display: flex; justify-content: flex-end; margin-bottom: 2rem; }
+  .btn-admin {
+    padding: 0.5rem 1.25rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-admin:hover { border-color: var(--accent); color: var(--accent-light); }
+  .btn-admin.active { border-color: #2ECC71; color: #2ECC71; }
+
+  .tabs { display: flex; gap: 0.75rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+  .tab {
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font-sans);
+  }
+  .tab:hover, .tab.active { background: rgba(46,134,171,0.15); border-color: var(--accent); color: var(--accent-light); }
+
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.75rem; }
+
+  .project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    display: flex; flex-direction: column; gap: 1rem;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+  }
+  .project-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+
+  .project-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+  .project-num { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); }
+  .project-badge {
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-family: var(--font-mono);
+    white-space: nowrap;
+  }
+  .badge-sys { background: rgba(46,134,171,0.15); color: var(--accent-light); border: 1px solid rgba(46,134,171,0.3); }
+  .badge-cyber { background: rgba(231,76,60,0.1); color: #E74C3C; border: 1px solid rgba(231,76,60,0.25); }
+  .badge-support { background: rgba(46,204,113,0.1); color: #2ECC71; border: 1px solid rgba(46,204,113,0.25); }
+  .badge-cloud { background: rgba(155,89,182,0.1); color: #9B59B6; border: 1px solid rgba(155,89,182,0.25); }
+
+  .project-card h3 { font-size: 1rem; font-weight: 600; color: white; line-height: 1.4; }
+  .project-card p { font-size: 0.85rem; color: var(--text-muted); font-weight: 300; line-height: 1.75; flex: 1; }
+
+  .project-stack { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .tag {
+    padding: 0.2rem 0.55rem;
+    background: rgba(46,134,171,0.08);
+    border: 1px solid rgba(46,134,171,0.2);
+    border-radius: 4px;
+    font-size: 0.7rem;
+    color: var(--accent-light);
+    font-family: var(--font-mono);
+  }
+
+  .pdf-zone { border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 0.25rem; }
+  .pdf-label { font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-mono); margin-bottom: 0.6rem; }
+  .pdf-viewer {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.65rem 0.9rem;
+    background: rgba(46,134,171,0.06);
+    border: 1px solid rgba(46,134,171,0.15);
+    border-radius: 6px;
+  }
+  .pdf-icon { font-size: 1.1rem; }
+  .pdf-name { font-size: 0.8rem; color: var(--text); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pdf-actions { display: flex; gap: 0.4rem; }
+  .btn-view, .btn-delete {
+    padding: 0.3rem 0.65rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .btn-view { background: rgba(46,134,171,0.15); border: 1px solid rgba(46,134,171,0.3); color: var(--accent-light); }
+  .btn-view:hover { background: rgba(46,134,171,0.3); }
+  .btn-delete { background: rgba(231,76,60,0.1); border: 1px solid rgba(231,76,60,0.25); color: #E74C3C; display: none; }
+  .btn-delete:hover { background: rgba(231,76,60,0.2); }
+  :global(body.admin-mode) .btn-delete { display: inline-block; }
+
+  .upload-zone {
+    display: none;
+    flex-direction: column; align-items: center; justify-content: center;
+    padding: 1.25rem;
+    border: 1.5px dashed rgba(46,134,171,0.3);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .upload-zone:hover { border-color: var(--accent); background: rgba(46,134,171,0.05); }
+  :global(body.admin-mode) .upload-zone { display: flex; }
+  .upload-zone input { display: none; }
+  .upload-text { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.4rem; }
+  .upload-icon { font-size: 1.4rem; color: var(--accent); }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.7); align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--navy-light, #1A2E45);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    width: 360px;
+    text-align: center;
+  }
+  .modal h3 { font-size: 1.1rem; color: white; margin-bottom: 0.5rem; }
+  .modal p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+  .modal input[type=password] {
+    width: 100%;
+    padding: 0.65rem 1rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .modal input[type=password]:focus { border-color: var(--accent); }
+  .modal-error { font-size: 0.78rem; color: #E74C3C; margin-bottom: 0.75rem; display: none; }
+  .modal-btns { display: flex; gap: 0.75rem; justify-content: center; }
+  .btn-confirm {
+    padding: 0.6rem 1.5rem;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+  .btn-confirm:hover { background: var(--accent-light); }
+  .btn-cancel {
+    padding: 0.6rem 1.5rem;
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .btn-cancel:hover { border-color: var(--accent); color: var(--text); }
+
+  /* PDF FULLSCREEN */
+  .pdf-modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 300;
+    background: rgba(0,0,0,0.9); flex-direction: column;
+  }
+  .pdf-modal-overlay.open { display: flex; }
+  .pdf-modal-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.75rem 1.5rem;
+    background: var(--navy-light, #1A2E45);
+    border-bottom: 1px solid var(--border);
+  }
+  .pdf-modal-title { font-size: 0.85rem; color: var(--text); font-family: var(--font-mono); }
+  .btn-close-pdf {
+    padding: 0.35rem 0.85rem;
+    background: rgba(231,76,60,0.15);
+    border: 1px solid rgba(231,76,60,0.3);
+    border-radius: 6px;
+    color: #E74C3C;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-family: var(--font-sans);
+  }
+  .pdf-modal-overlay iframe { flex: 1; border: none; }
+
+  @media (max-width: 768px) {
+    .page { padding: 2rem 1.5rem 3rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+const ADMIN_PASSWORD = "Djimy2026@IT";
+let isAdmin = false;
+
+const projects = [
+  {
+    id: "p01", num: "01", category: "sys",
+    badge: "Admin Systèmes", badgeClass: "badge-sys",
+    title: "Déploiement d'une infrastructure Active Directory",
+    desc: "Mise en place d'un domaine Windows Server en environnement virtualisé VMware. Configuration de l'AD, GPO, DNS, DHCP et gestion des utilisateurs et groupes. Simulation d'un SI d'entreprise de 50 postes.",
+    stack: ["Windows Server","VMware","Active Directory","GPO","DNS","DHCP"],
+    pdfLabel: "Rapport de projet / Schéma d'architecture"
+  },
+  {
+    id: "p02", num: "02", category: "sys",
+    badge: "Admin Systèmes", badgeClass: "badge-sys",
+    title: "Administration d'un serveur Linux en production",
+    desc: "Installation et configuration d'un serveur Ubuntu Server : gestion des services (SSH, Apache, Nginx), automatisation des sauvegardes, gestion des permissions et des utilisateurs, supervision avec Nagios.",
+    stack: ["Linux","Ubuntu Server","SSH","Bash","Nagios","Cron"],
+    pdfLabel: "Rapport de configuration / Scripts"
+  },
+  {
+    id: "p03", num: "03", category: "cyber",
+    badge: "Cybersécurité", badgeClass: "badge-cyber",
+    title: "Audit de sécurité d'une infrastructure réseau",
+    desc: "Réalisation d'un audit de sécurité complet : analyse des vulnérabilités, tests de pénétration réseau, évaluation des politiques de sécurité et rédaction d'un rapport de recommandations.",
+    stack: ["Nmap","Wireshark","Metasploit","OpenVAS","Rapport SSI"],
+    pdfLabel: "Rapport d'audit de sécurité"
+  },
+  {
+    id: "p04", num: "04", category: "cyber",
+    badge: "Cybersécurité", badgeClass: "badge-cyber",
+    title: "Mise en place d'un SIEM avec Wazuh",
+    desc: "Déploiement et configuration d'une solution SIEM Wazuh pour la surveillance et l'analyse des logs en temps réel. Création de règles d'alerte personnalisées et tableaux de bord de supervision.",
+    stack: ["Wazuh","SIEM","ELK Stack","Analyse logs","Alerting"],
+    pdfLabel: "Documentation technique / Dashboard"
+  },
+  {
+    id: "p05", num: "05", category: "cyber",
+    badge: "Cybersécurité", badgeClass: "badge-cyber",
+    title: "Sécurisation d'une infrastructure Active Directory",
+    desc: "Hardening d'un environnement AD : application des politiques de mots de passe, configuration du tier model, détection des attaques (Pass-the-Hash, Kerberoasting) et mise en place de l'audit de sécurité.",
+    stack: ["Active Directory","BloodHound","PowerShell","GPO","Audit"],
+    pdfLabel: "Rapport de sécurisation AD"
+  },
+  {
+    id: "p06", num: "06", category: "cloud",
+    badge: "Cloud & DevOps", badgeClass: "badge-cloud",
+    title: "Infrastructure Cloud sécurisée — Azure & Kubernetes",
+    desc: "Déploiement d'une infrastructure Azure avec Kubernetes (AKS), intégration Active Directory pour la gestion des identités, configuration de la haute disponibilité et sécurisation des ressources cloud avec Terraform.",
+    stack: ["Azure","Kubernetes","AKS","Terraform","Active Directory","IAM"],
+    pdfLabel: "Architecture cloud / Documentation Terraform"
+  },
+  {
+    id: "p07", num: "07", category: "cloud",
+    badge: "Cloud & DevOps", badgeClass: "badge-cloud",
+    title: "Pipeline CI/CD avec Docker & Jenkins",
+    desc: "Mise en place d'un pipeline d'intégration et de déploiement continus. Conteneurisation d'applications avec Docker, orchestration des builds via Jenkins et déploiement automatisé sur environnement de staging.",
+    stack: ["Docker","Jenkins","GitLab CI","Python","Bash","CI/CD"],
+    pdfLabel: "Schéma du pipeline / Documentation"
+  },
+  {
+    id: "p08", num: "08", category: "support",
+    badge: "Support IT", badgeClass: "badge-support",
+    title: "Mise en place d'un helpdesk avec GLPI",
+    desc: "Déploiement et configuration d'une solution ITSM GLPI pour la gestion des incidents et des demandes. Paramétrage des catégories, SLA, escalades et intégration avec l'inventaire du parc informatique.",
+    stack: ["GLPI","ITSM","ITIL","MySQL","PHP","Inventaire"],
+    pdfLabel: "Documentation GLPI / Procédures support"
+  },
+  {
+    id: "p09", num: "09", category: "support",
+    badge: "Support IT", badgeClass: "badge-support",
+    title: "Automatisation du déploiement de postes (MDT/WDS)",
+    desc: "Mise en place d'une solution de déploiement automatisé de postes Windows via MDT et WDS. Création de séquences de tâches, personnalisation des images, intégration AD et déploiement en réseau.",
+    stack: ["MDT","WDS","Windows Server","PowerShell","AD","Scripting"],
+    pdfLabel: "Guide de déploiement / Séquences de tâches"
+  },
+  {
+    id: "p10", num: "10", category: "sys",
+    badge: "Admin Systèmes", badgeClass: "badge-sys",
+    title: "Automatisation d'administration système (Python/Bash)",
+    desc: "Développement de scripts d'automatisation pour la gestion des comptes AD, rotation des logs, surveillance des services, génération de rapports d'incidents et sauvegarde automatisée des données.",
+    stack: ["Python","Bash","PowerShell","Cron","AD","Reporting"],
+    pdfLabel: "Scripts sources / Documentation technique"
+  },
+  {
+    id: "p11", num: "11", category: "cyber",
+    badge: "Cybersécurité", badgeClass: "badge-cyber",
+    title: "Challenges CTF — TryHackMe & Hack The Box",
+    desc: "Participation régulière à des challenges de cybersécurité offensive et défensive : analyse forensique, escalade de privilèges, exploitation web, reverse engineering et configuration de pare-feu.",
+    stack: ["TryHackMe","Kali Linux","Burp Suite","Forensics","Privesc"],
+    pdfLabel: "Writeups / Certificats de complétion"
+  },
+  {
+    id: "p12", num: "12", category: "support",
+    badge: "Support IT", badgeClass: "badge-support",
+    title: "Plan de continuité informatique (PCA/PRA)",
+    desc: "Élaboration d'un Plan de Continuité d'Activité (PCA) et d'un Plan de Reprise d'Activité (PRA) pour une infrastructure IT. Définition des RTO/RPO, procédures de sauvegarde et tests de restauration.",
+    stack: ["PCA","PRA","Veeam","Backup","Documentation","ITIL"],
+    pdfLabel: "Document PCA/PRA"
+  }
+];
+
+function renderProjects(filter = 'all') {
+  const grid = document.getElementById('projectsGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+
+  filtered.forEach(p => {
+    const pdf = getPdf(p.id);
+    const card = document.createElement('div');
+    card.className = 'project-card';
+    card.dataset.category = p.category;
+
+    card.innerHTML = `
+      <div class="project-header">
+        <div class="project-num">${p.num}</div>
+        <span class="project-badge ${p.badgeClass}">${p.badge}</span>
+      </div>
+      <h3>${p.title}</h3>
+      <p>${p.desc}</p>
+      <div class="project-stack">${p.stack.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+      <div class="pdf-zone">
+        <div class="pdf-label">📎 ${p.pdfLabel}</div>
+        ${pdf
+          ? `<div class="pdf-viewer">
+               <span class="pdf-icon">📄</span>
+               <span class="pdf-name">${pdf.name}</span>
+               <div class="pdf-actions">
+                 <button class="btn-view" onclick="openPdf('${p.id}')">Voir</button>
+                 <button class="btn-delete" onclick="deletePdf('${p.id}')">Supprimer</button>
+               </div>
+             </div>`
+          : `<label class="upload-zone" id="upload-${p.id}">
+               <input type="file" accept=".pdf" onchange="uploadPdf(event, '${p.id}')">
+               <span class="upload-icon">⬆</span>
+               <span class="upload-text">Cliquez pour ajouter un PDF</span>
+             </label>`
+        }
+      </div>`;
+    grid.appendChild(card);
+  });
+
+  if (isAdmin) document.body.classList.add('admin-mode');
+}
+
+function filterProjects(cat, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderProjects(cat);
+}
+
+function toggleAdmin() {
+  if (isAdmin) {
+    isAdmin = false;
+    document.body.classList.remove('admin-mode');
+    document.getElementById('adminBtn').classList.remove('active');
+    document.getElementById('adminBtn').textContent = '⚙ Mode admin';
+    renderProjects('all');
+    document.querySelector('.tab.active')?.click();
+  } else {
+    document.getElementById('authModal').classList.add('open');
+    document.getElementById('passwordInput').value = '';
+    document.getElementById('authError').style.display = 'none';
+    setTimeout(() => document.getElementById('passwordInput').focus(), 100);
+  }
+}
+
+function checkPassword() {
+  const pwd = document.getElementById('passwordInput').value;
+  if (pwd === ADMIN_PASSWORD) {
+    isAdmin = true;
+    document.body.classList.add('admin-mode');
+    document.getElementById('authModal').classList.remove('open');
+    document.getElementById('adminBtn').classList.add('active');
+    document.getElementById('adminBtn').textContent = '🔓 Admin actif — Cliquer pour quitter';
+    renderProjects('all');
+  } else {
+    document.getElementById('authError').style.display = 'block';
+    document.getElementById('passwordInput').value = '';
+    document.getElementById('passwordInput').focus();
+  }
+}
+
+function closeModal() {
+  document.getElementById('authModal').classList.remove('open');
+}
+
+document.getElementById('passwordInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') checkPassword();
+});
+
+function uploadPdf(e, projectId) {
+  const file = e.target.files[0];
+  if (!file || file.type !== 'application/pdf') return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    const pdfs = JSON.parse(localStorage.getItem('portfolio_pdfs') || '{}');
+    pdfs[projectId] = { name: file.name, data: ev.target.result };
+    localStorage.setItem('portfolio_pdfs', JSON.stringify(pdfs));
+    renderProjects(getCurrentFilter());
+  };
+  reader.readAsDataURL(file);
+}
+
+function deletePdf(projectId) {
+  if (!confirm('Supprimer ce document ?')) return;
+  const pdfs = JSON.parse(localStorage.getItem('portfolio_pdfs') || '{}');
+  delete pdfs[projectId];
+  localStorage.setItem('portfolio_pdfs', JSON.stringify(pdfs));
+  renderProjects(getCurrentFilter());
+}
+
+function getPdf(projectId) {
+  const pdfs = JSON.parse(localStorage.getItem('portfolio_pdfs') || '{}');
+  return pdfs[projectId] || null;
+}
+
+function openPdf(projectId) {
+  const pdf = getPdf(projectId);
+  if (!pdf) return;
+  document.getElementById('pdfFrame').src = pdf.data;
+  document.getElementById('pdfModalTitle').textContent = pdf.name;
+  document.getElementById('pdfModal').classList.add('open');
+}
+
+function closePdfModal() {
+  document.getElementById('pdfModal').classList.remove('open');
+  document.getElementById('pdfFrame').src = '';
+}
+
+function getCurrentFilter() {
+  const activeTab = document.querySelector('.tab.active');
+  if (!activeTab) return 'all';
+  const text = activeTab.textContent.toLowerCase();
+  if (text.includes('système')) return 'sys';
+  if (text.includes('cyber')) return 'cyber';
+  if (text.includes('support')) return 'support';
+  if (text.includes('cloud')) return 'cloud';
+  return 'all';
+}
+
+renderProjects();
+</script>

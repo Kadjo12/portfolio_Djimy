@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio IT & Cybersécurité — Aperçu</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0e17;
+      --surface: #111827;
+      --primary: #00ff9f;
+      --accent: #00b4d8;
+      --danger: #ff003c;
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --border: rgba(0,255,159,0.25);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── SCANLINES ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.03) 2px,
+        rgba(0,0,0,0.03) 4px
+      );
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(10,14,23,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.1rem;
+      color: var(--primary);
+      text-shadow: 0 0 8px var(--primary);
+      letter-spacing: 0.05em;
+    }
+
+    .nav-logo span { color: var(--text); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links a::before { content: './'; color: var(--primary); }
+    .nav-links a:hover { color: var(--primary); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 5rem 2rem 2rem;
+    }
+
+    /* Matrix BG */
+    #hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 50%, rgba(0,255,159,0.04) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 80% 20%, rgba(0,180,216,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.8rem;
+      border-radius: 4px;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.1em;
+    }
+
+    /* Glitch */
+    .glitch {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 700;
+      color: var(--text);
+      position: relative;
+      display: inline-block;
+      line-height: 1.1;
+    }
+
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+    }
+
+    .glitch::before {
+      color: var(--danger);
+      animation: glitch-1 3s infinite linear;
+      clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+    }
+
+    .glitch::after {
+      color: var(--accent);
+      animation: glitch-2 3s infinite linear;
+      clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+    }
+
+    @keyframes glitch-1 {
+      0%, 90%, 100% { transform: translate(0); opacity: 0; }
+      92% { transform: translate(-3px, 1px); opacity: 0.8; }
+      94% { transform: translate(3px, -1px); opacity: 0.8; }
+      96% { transform: translate(-2px, 0); opacity: 0; }
+    }
+
+    @keyframes glitch-2 {
+      0%, 88%, 100% { transform: translate(0); opacity: 0; }
+      90% { transform: translate(3px, 2px); opacity: 0.7; }
+      93% { transform: translate(-3px, -1px); opacity: 0.7; }
+      95% { transform: translate(2px, 0); opacity: 0; }
+    }
+
+    .hero-subtitle {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      color: var(--accent);
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: var(--primary);
+      animation: blink 1s step-end infinite;
+      vertical-align: middle;
+      box-shadow: 0 0 6px var(--primary);
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #0a0e17;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.75rem 1.75rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 0 20px rgba(0,255,159,0.35);
+      transition: box-shadow 0.2s, transform 0.2s;
+      letter-spacing: 0.05em;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 35px rgba(0,255,159,0.6);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      padding: 0.75rem 1.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+      letter-spacing: 0.05em;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* stats */
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      justify-content: center;
+      margin-top: 3.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat { text-align: center; }
+
+    .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-shadow: 0 0 12px rgba(0,255,159,0.4);
+    }
+
+    .stat-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      margin-top: 0.25rem;
+    }
+
+    /* ── SECTION SHARED ── */
+    section {
+      padding: 6rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      margin-bottom: 3rem;
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--primary);
+      letter-spacing: 0.15em;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .section-divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 2px;
+      margin-top: 0.75rem;
+      box-shadow: 0 0 8px var(--primary);
+    }
+
+    /* ── ABOUT ── */
+    #about .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .about-text p strong { color: var(--text); }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+    }
+
+    .tech-badge {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 0.8rem;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .tech-badge:hover {
+      border-color: var(--primary);
+      box-shadow: 0 0 12px rgba(0,255,159,0.15);
+    }
+
+    .tech-badge .icon { font-size: 1.2rem; display: block; margin-bottom: 0.3rem; }
+
+    /* ── PROJECTS ── */
+    #projects { max-width: 1100px; margin: 0 auto; padding: 6rem 2rem; }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 0.35rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 0.05em;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: rgba(0,255,159,0.05);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .project-card:hover {
+      border-color: rgba(0,255,159,0.4);
+      box-shadow: 0 8px 30px rgba(0,255,159,0.1);
+      transform: translateY(-4px);
+    }
+
+    .project-card:hover::before { opacity: 1; }
+
+    .project-cat {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .project-cat::before { content: '['; color: var(--primary); }
+    .project-cat::after { content: ']'; color: var(--primary); }
+
+    .project-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .project-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--primary);
+      border: 1px solid rgba(0,255,159,0.3);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      background: rgba(0,255,159,0.05);
+    }
+
+    .project-links {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .project-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: color 0.2s;
+    }
+
+    .project-link:hover { color: var(--primary); }
+
+    /* ── EXPERIENCE ── */
+    #experience { max-width: 1100px; margin: 0 auto; padding: 6rem 2rem; }
+
+    .timeline {
+      position: relative;
+      padding-left: 2.5rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(180deg, var(--primary), var(--accent), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -2.8rem;
+      top: 0.4rem;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 12px var(--primary);
+    }
+
+    .timeline-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .timeline-org {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--primary);
+      margin-bottom: 0.6rem;
+    }
+
+    .timeline-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .timeline-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.75rem;
+    }
+
+    /* ── CERTIFS ── */
+    #certifications { max-width: 1100px; margin: 0 auto; padding: 6rem 2rem; }
+
+    .certifs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .certif-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .certif-card:hover {
+      border-color: rgba(0,180,216,0.5);
+      box-shadow: 0 8px 24px rgba(0,180,216,0.1);
+    }
+
+    .certif-issuer {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+    }
+
+    .certif-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .certif-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .certif-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--primary);
+      border: 1px solid rgba(0,255,159,0.3);
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      width: fit-content;
+    }
+
+    /* ── CONTACT ── */
+    #contact { max-width: 700px; margin: 0 auto; padding: 6rem 2rem; }
+
+    .contact-form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+    }
+
+    .terminal-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot-r { background: #ff5f57; }
+    .dot-y { background: #febc2e; }
+    .dot-g { background: #28c840; }
+
+    .terminal-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .form-group { margin-bottom: 1.25rem; }
+
+    label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.05em;
+    }
+
+    input, textarea {
+      width: 100%;
+      background: rgba(10,14,23,0.6);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0,255,159,0.08);
+    }
+
+    textarea { resize: vertical; min-height: 120px; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    footer span { color: var(--primary); }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0 1rem; }
+      .nav-links { display: none; }
+      #about .about-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo"><!-- LOGO -->&lt;<span>dkdr</span>.dev&gt;</div>
+    <ul class="nav-links">
+      <li><a href="#about">about</a></li>
+      <li><a href="#projects">projects</a></li>
+      <li><a href="#experience">experience</a></li>
+      <li><a href="#certifications">certifs</a></li>
+      <li><a href="#contact">contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div id="hero">
+    <div class="hero-content">
+      <div class="hero-tag">// disponible pour alternance · 2025</div>
+      <h1 class="glitch" data-text="Djimy Donkeng">Djimy Donkeng</h1>
+      <p class="hero-subtitle">
+        &gt;&nbsp;<span id="typed-text">Étudiant IT | Cybersécurité</span><span class="cursor"></span>
+      </p>
+      <p class="hero-desc">
+        Passionné par la sécurité offensive et défensive, je construis des solutions robustes
+        et j'explore les vulnérabilités pour mieux les contrer.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn-primary">Voir mes projets</a>
+        <a href="#" class="btn-outline">↓ Télécharger CV</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">12+</div>
+          <div class="stat-label">PROJETS</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">5</div>
+          <div class="stat-label">CERTIFICATIONS</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">3</div>
+          <div class="stat-label">ANS XP</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">47</div>
+          <div class="stat-label">CTF FLAGS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-header">
+      <p class="section-label">// 01 — à propos</p>
+      <h2 class="section-title">Qui suis-je ?</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          Étudiant en <strong>BTS SIO / Bachelor Cybersécurité</strong>, je m'intéresse autant
+          à la sécurité offensive (pentesting, CTF) qu'à la mise en place d'infrastructures
+          défensives robustes.
+        </p>
+        <p>
+          J'aime comprendre comment les systèmes fonctionnent — et comment ils
+          <strong>peuvent être compromis</strong>. Cette curiosité me pousse à pratiquer
+          régulièrement sur TryHackMe et HackTheBox.
+        </p>
+        <p>
+          En dehors du terminal, je contribue à des projets open source et je documente
+          mes writeups CTF pour la communauté.
+        </p>
+      </div>
+      <div>
+        <p class="section-label" style="margin-bottom:1rem;">// stack maîtrisée</p>
+        <div class="tech-grid">
+          <div class="tech-badge"><span class="icon">🐧</span>Linux</div>
+          <div class="tech-badge"><span class="icon">🐍</span>Python</div>
+          <div class="tech-badge"><span class="icon">🌐</span>Réseaux</div>
+          <div class="tech-badge"><span class="icon">🔒</span>Pentest</div>
+          <div class="tech-badge"><span class="icon">🐳</span>Docker</div>
+          <div class="tech-badge"><span class="icon">📡</span>Wireshark</div>
+          <div class="tech-badge"><span class="icon">🛡️</span>SIEM</div>
+          <div class="tech-badge"><span class="icon">⚙️</span>Bash</div>
+          <div class="tech-badge"><span class="icon">☁️</span>Cloud</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-header">
+      <p class="section-label">// 02 — projets</p>
+      <h2 class="section-title">Ce que j'ai construit</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-btn active">Tous</button>
+      <button class="filter-btn">Cybersécurité</button>
+      <button class="filter-btn">Dev</button>
+      <button class="filter-btn">Réseau</button>
+      <button class="filter-btn">CTF</button>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <p class="project-cat">CYBERSÉCURITÉ</p>
+        <h3 class="project-title">Network Traffic Analyzer</h3>
+        <p class="project-desc">Outil Python d'analyse de captures réseau pour détecter des comportements anormaux et des tentatives d'intrusion en temps réel.</p>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">Scapy</span>
+          <span class="tag">Wireshark</span>
+          <span class="tag">PCAP</span>
+        </div>
+        <div class="project-links">
+          <a href="#" class="project-link">⬡ GitHub</a>
+          <a href="#" class="project-link">↗ Démo</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <p class="project-cat">CTF</p>
+        <h3 class="project-title">CTF Writeups Collection</h3>
+        <p class="project-desc">Recueil de writeups détaillés de challenges CTF résolus sur TryHackMe et HackTheBox, couvrant web, forensics, reverse engineering.</p>
+        <div class="project-tags">
+          <span class="tag">TryHackMe</span>
+          <span class="tag">HTB</span>
+          <span class="tag">Forensics</span>
+          <span class="tag">OSINT</span>
+        </div>
+        <div class="project-links">
+          <a href="#" class="project-link">⬡ GitHub</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <p class="project-cat">RÉSEAU</p>
+        <h3 class="project-title">Lab Cisco — Infrastructure VLAN</h3>
+        <p class="project-desc">Conception et déploiement d'une infrastructure réseau multi-VLAN avec routage inter-VLAN, ACL et supervision NMS sous Packet Tracer.</p>
+        <div class="project-tags">
+          <span class="tag">Cisco</span>
+          <span class="tag">VLAN</span>
+          <span class="tag">ACL</span>
+          <span class="tag">OSPF</span>
+        </div>
+        <div class="project-links">
+          <a href="#" class="project-link">⬡ GitHub</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-header">
+      <p class="section-label">// 03 — expériences</p>
+      <h2 class="section-title">Mon parcours</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-date">2024 — Présent</p>
+        <h3 class="timeline-title">Étudiant en Cybersécurité</h3>
+        <p class="timeline-org">// Bachelor IT — École Supérieure</p>
+        <p class="timeline-desc">Formation approfondie en sécurité des systèmes et réseaux, cryptographie appliquée, pentest, et gestion des incidents de sécurité.</p>
+        <div class="timeline-skills">
+          <span class="tag">Pentest</span>
+          <span class="tag">SOC</span>
+          <span class="tag">Linux</span>
+          <span class="tag">Cryptographie</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <p class="timeline-date">2022 — 2024</p>
+        <h3 class="timeline-title">BTS SIO option SISR</h3>
+        <p class="timeline-org">// Lycée Technique — Paris</p>
+        <p class="timeline-desc">Administration systèmes et réseaux, virtualisation, sécurité périmétrique, support utilisateurs. Stage de 8 semaines en DSI.</p>
+        <div class="timeline-skills">
+          <span class="tag">Windows Server</span>
+          <span class="tag">Réseaux</span>
+          <span class="tag">VMware</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <div class="section-header">
+      <p class="section-label">// 04 — certifications</p>
+      <h2 class="section-title">Validations & badges</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="certifs-grid">
+
+      <div class="certif-card">
+        <p class="certif-issuer">COMPTIA</p>
+        <p class="certif-name">Security+</p>
+        <p class="certif-date">Mars 2024</p>
+        <span class="certif-badge">✓ Vérifié</span>
+      </div>
+
+      <div class="certif-card">
+        <p class="certif-issuer">CISCO</p>
+        <p class="certif-name">CCNA — Introduction to Networks</p>
+        <p class="certif-date">Juin 2023</p>
+        <span class="certif-badge">✓ Vérifié</span>
+      </div>
+
+      <div class="certif-card">
+        <p class="certif-issuer">GOOGLE</p>
+        <p class="certif-name">Cybersecurity Certificate</p>
+        <p class="certif-date">Janvier 2024</p>
+        <span class="certif-badge">✓ Vérifié</span>
+      </div>
+
+      <div class="certif-card">
+        <p class="certif-issuer">TRYHACKME</p>
+        <p class="certif-name">Jr Penetration Tester</p>
+        <p class="certif-date">Novembre 2023</p>
+        <span class="certif-badge">✓ Vérifié</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-header">
+      <p class="section-label">// 05 — contact</p>
+      <h2 class="section-title">Me contacter</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="contact-form">
+      <div class="terminal-header">
+        <div class="dot dot-r"></div>
+        <div class="dot dot-y"></div>
+        <div class="dot dot-g"></div>
+        <span class="terminal-title">contact@dkdr.dev — bash</span>
+      </div>
+      <div class="form-group">
+        <label>$ nom --input</label>
+        <input type="text" placeholder="Votre nom" />
+      </div>
+      <div class="form-group">
+        <label>$ email --input</label>
+        <input type="email" placeholder="votre@email.com" />
+      </div>
+      <div class="form-group">
+        <label>$ message --input</label>
+        <textarea placeholder="Votre message..."></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%;justify-content:center;">↵ Envoyer le message</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Conçu &amp; développé par <span>Djimy Donkeng</span> · 2025 · Astro + Tailwind</p>
+    <div style="margin-top:0.75rem;display:flex;gap:1.5rem;justify-content:center;">
+      <a href="#" style="color:var(--muted);text-decoration:none;font-size:0.72rem;font-family:'JetBrains Mono',monospace;">GitHub</a>
+      <a href="#" style="color:var(--muted);text-decoration:none;font-size:0.72rem;font-family:'JetBrains Mono',monospace;">LinkedIn</a>
+      <a href="#" style="color:var(--muted);text-decoration:none;font-size:0.72rem;font-family:'JetBrains Mono',monospace;">TryHackMe</a>
+      <a href="#" style="color:var(--muted);text-decoration:none;font-size:0.72rem;font-family:'JetBrains Mono',monospace;">HackTheBox</a>
+    </div>
+  </footer>
+
+  <script>
+    // Typing effect
+    const words = [
+      'Étudiant IT | Cybersécurité',
+      'Pentester en formation',
+      'CTF Player',
+      'Network Enthusiast',
+    ];
+    let wi = 0, ci = 0, deleting = false;
+    const el = document.getElementById('typed-text');
+
+    function type() {
+      const word = words[wi];
+      if (!deleting) {
+        el.textContent = word.slice(0, ++ci);
+        if (ci === word.length) { deleting = true; setTimeout(type, 2000); return; }
+      } else {
+        el.textContent = word.slice(0, --ci);
+        if (ci === 0) { deleting = false; wi = (wi + 1) % words.length; }
+      }
+      setTimeout(type, deleting ? 50 : 80);
+    }
+    type();
+
+    // Filter buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

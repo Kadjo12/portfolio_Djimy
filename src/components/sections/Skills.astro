@@ -1,0 +1,109 @@
+---
+---
+
+<hr class="divider" />
+
+<section id="skills" class="fade-in" style="padding:5rem 4rem;max-width:1100px;margin:0 auto;">
+  <div class="section-tag">// 02 — Compétences</div>
+  <h2 class="section-title">Stack technique</h2>
+
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🖥</div>
+      <h3>Systèmes</h3>
+      <div class="skill-tags">
+        <span class="tag">Windows Server</span>
+        <span class="tag">Linux</span>
+        <span class="tag">Active Directory</span>
+        <span class="tag">GPO / DNS / DHCP</span>
+        <span class="tag">VMware</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🌐</div>
+      <h3>Réseaux</h3>
+      <div class="skill-tags">
+        <span class="tag">TCP/IP</span>
+        <span class="tag">VLAN</span>
+        <span class="tag">Cisco</span>
+        <span class="tag">Pare-feu</span>
+        <span class="tag">VPN</span>
+        <span class="tag">IDS/IPS</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">☁️</div>
+      <h3>Cloud &amp; DevOps</h3>
+      <div class="skill-tags">
+        <span class="tag">Azure</span>
+        <span class="tag">AWS</span>
+        <span class="tag">Docker</span>
+        <span class="tag">Kubernetes</span>
+        <span class="tag">Jenkins</span>
+        <span class="tag">Terraform</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⚙️</div>
+      <h3>Scripting</h3>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Bash</span>
+        <span class="tag">PowerShell</span>
+        <span class="tag">Java</span>
+        <span class="tag">JavaScript</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🔐</div>
+      <h3>Sécurité</h3>
+      <div class="skill-tags">
+        <span class="tag">IAM</span>
+        <span class="tag">SIEM</span>
+        <span class="tag">SSI</span>
+        <span class="tag">Analyse incidents</span>
+        <span class="tag">CTF</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🛠</div>
+      <h3>Outils</h3>
+      <div class="skill-tags">
+        <span class="tag">GLPI</span>
+        <span class="tag">Jira</span>
+        <span class="tag">Microsoft 365</span>
+        <span class="tag">Ansible</span>
+        <span class="tag">GitLab CI</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+  .skill-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .skill-icon { width: 40px; height: 40px; background: rgba(46,134,171,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; font-size: 1.2rem; }
+  .skill-card h3 { font-size: 0.95rem; font-weight: 600; color: #ffffff; margin-bottom: 0.75rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag {
+    padding: 0.25rem 0.6rem;
+    background: rgba(46,134,171,0.1);
+    border: 1px solid rgba(46,134,171,0.25);
+    border-radius: 4px;
+    font-size: 0.75rem;
+    color: var(--accent-light);
+    font-family: var(--font-mono);
+  }
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+  @media (max-width: 768px) {
+    section { padding: 3rem 1.5rem; }
+  }
+</style>

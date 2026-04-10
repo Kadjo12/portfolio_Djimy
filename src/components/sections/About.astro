@@ -1,0 +1,56 @@
+---
+---
+
+<hr class="divider" />
+
+<section id="about" class="fade-in" style="padding:5rem 4rem;max-width:1100px;margin:0 auto;">
+  <div class="section-tag">// 01 — À propos</div>
+  <h2 class="section-title">Qui suis-je ?</h2>
+
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Passionné par les technologies informatiques depuis plusieurs années, je me spécialise dans l'administration des systèmes et réseaux ainsi que dans la cybersécurité des infrastructures IT.</p>
+      <p>Mon parcours m'a amené à travailler dans des environnements variés et exigeants, ce qui m'a permis de développer une grande adaptabilité et une vraie vision terrain.</p>
+      <p>Rigoureux, curieux et autonome, je cherche à intégrer une équipe dynamique où je pourrai mettre mes compétences au service de projets d'infrastructure ambitieux.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-number">3+</div>
+        <div class="stat-label">Années d'expérience IT</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">500+</div>
+        <div class="stat-label">Utilisateurs gérés</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">AZ-900</div>
+        <div class="stat-label">Certification Microsoft Azure</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">M2</div>
+        <div class="stat-label">Cybersécurité &amp; Cloud — IPSSI</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .about-text { color: var(--text-muted); font-weight: 300; line-height: 1.9; }
+  .about-text p { margin-bottom: 1rem; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.25rem;
+  }
+  .stat-number { font-size: 1.8rem; font-weight: 600; color: var(--accent-light); font-family: var(--font-mono); }
+  .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem; }
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+  @media (max-width: 768px) {
+    section { padding: 3rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; }
+  }
+</style>

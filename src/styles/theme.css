@@ -1,0 +1,68 @@
+/* ===========================
+   THEME NAVY / PROFESSIONNEL
+   Variables CSS globales
+   =========================== */
+
+:root {
+  --navy: #0D1B2A;
+  --navy-light: #1A2E45;
+  --accent: #2E86AB;
+  --accent-light: #54A0C4;
+  --text: #E8EDF2;
+  --text-muted: #8FA3B4;
+  --border: rgba(46,134,171,0.2);
+  --card-bg: rgba(26,46,69,0.6);
+
+  /* Compat aliases */
+  --color-bg: #0D1B2A;
+  --color-bg-deep: #060f1a;
+  --color-surface: rgba(26,46,69,0.6);
+  --color-border: rgba(46,134,171,0.2);
+  --color-primary: #2E86AB;
+  --color-primary-dim: rgba(46,134,171,0.15);
+  --color-accent: #54A0C4;
+  --color-accent-dim: rgba(84,160,196,0.15);
+  --color-danger: #E74C3C;
+  --color-danger-dim: rgba(231,76,60,0.15);
+  --color-text: #E8EDF2;
+  --color-text-muted: #8FA3B4;
+  --color-text-dim: #4A6070;
+
+  /* Typography */
+  --font-mono: 'DM Mono', 'Courier New', monospace;
+  --font-sans: 'DM Sans', sans-serif;
+
+  /* Spacing */
+  --section-padding: clamp(3rem, 8vw, 5rem);
+}
+
+/* ===========================
+   SCROLLBAR
+   =========================== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+/* ===========================
+   FOCUS & SELECTION
+   =========================== */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--color-primary-dim);
+  color: var(--accent-light);
+}
+
+/* ===========================
+   REDUCED MOTION
+   =========================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

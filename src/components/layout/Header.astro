@@ -1,0 +1,30 @@
+---
+---
+
+<header
+  id="header"
+  style="position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1rem 4rem;background:rgba(13,27,42,0.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);"
+>
+  <a href="/" style="font-family:var(--font-mono);font-size:0.9rem;color:var(--accent-light);text-decoration:none;">
+    DRD.K // Admin Sys &amp; Réseaux
+  </a>
+
+  <ul style="display:flex;gap:2rem;list-style:none;margin:0;padding:0;" id="nav-links">
+    <li><a href="/#about" style="color:var(--text-muted);text-decoration:none;font-size:0.9rem;transition:color 0.2s;" onmouseover="this.style.color='var(--accent-light)'" onmouseout="this.style.color='var(--text-muted)'">À propos</a></li>
+    <li><a href="/#skills" style="color:var(--text-muted);text-decoration:none;font-size:0.9rem;transition:color 0.2s;" onmouseover="this.style.color='var(--accent-light)'" onmouseout="this.style.color='var(--text-muted)'">Compétences</a></li>
+    <li><a href="/#experience" style="color:var(--text-muted);text-decoration:none;font-size:0.9rem;transition:color 0.2s;" onmouseover="this.style.color='var(--accent-light)'" onmouseout="this.style.color='var(--text-muted)'">Expérience</a></li>
+    <li><a href="/projets" style="color:var(--text-muted);text-decoration:none;font-size:0.9rem;transition:color 0.2s;" onmouseover="this.style.color='var(--accent-light)'" onmouseout="this.style.color='var(--text-muted)'">Projets</a></li>
+    <li><a href="/#formation" style="color:var(--text-muted);text-decoration:none;font-size:0.9rem;transition:color 0.2s;" onmouseover="this.style.color='var(--accent-light)'" onmouseout="this.style.color='var(--text-muted)'">Formation</a></li>
+    <li><a href="/#contact" style="color:var(--text-muted);text-decoration:none;font-size:0.9rem;transition:color 0.2s;" onmouseover="this.style.color='var(--accent-light)'" onmouseout="this.style.color='var(--text-muted)'">Contact</a></li>
+  </ul>
+</header>
+
+<!-- Spacer -->
+<div style="height:4rem;"></div>
+
+<style>
+  @media (max-width: 768px) {
+    header { padding: 1rem 1.5rem; }
+    #nav-links { display: none; }
+  }
+</style>

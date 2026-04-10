@@ -1,0 +1,129 @@
+---
+---
+
+<hr class="divider" />
+
+<section id="experience" class="fade-in" style="padding:5rem 4rem;max-width:1100px;margin:0 auto;">
+  <div class="section-tag">// 03 — Expérience</div>
+  <h2 class="section-title">Parcours professionnel</h2>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-date">Juil. 2025 — Déc. 2025</div>
+      <div class="timeline-title">Administrateur Réseaux — Stage</div>
+      <div class="timeline-company">GXO Logistics · Réau (77)</div>
+      <ul class="timeline-bullets">
+        <li>Maintenance des infrastructures réseaux sur site logistique industriel (500+ utilisateurs)</li>
+        <li>Configuration des équipements réseau : switches, routeurs, pare-feu, VPN</li>
+        <li>Gestion des accès et droits utilisateurs via Active Directory</li>
+        <li>Suivi des incidents et automatisation via scripts Bash et PowerShell</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Sept. 2023 — Nov. 2024</div>
+      <div class="timeline-title">Technicien Informatique — CDI</div>
+      <div class="timeline-company">SOREPCO</div>
+      <ul class="timeline-bullets">
+        <li>Administration Windows Server (AD, GPO, DNS, DHCP) et Linux</li>
+        <li>Sécurisation des infrastructures : pare-feu, IDS/IPS, bonnes pratiques SSI</li>
+        <li>Virtualisation et maintenance des serveurs sous VMware</li>
+        <li>Conseil et accompagnement technique des utilisateurs</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">Sept. 2021 — Août 2023</div>
+      <div class="timeline-title">Technicien Informatique — Alternance</div>
+      <div class="timeline-company">Nasoftech</div>
+      <ul class="timeline-bullets">
+        <li>Support technique N1 à N3 en présentiel et à distance</li>
+        <li>Déploiements, migrations et maintenance des postes de travail</li>
+        <li>Gestion des comptes Active Directory et Microsoft 365</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<section id="formation" class="fade-in" style="padding:5rem 4rem;max-width:1100px;margin:0 auto;">
+  <div class="section-tag">// 05 — Formation</div>
+  <h2 class="section-title">Parcours académique</h2>
+
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-year">2025 — 2026</div>
+      <div class="edu-degree">Master 2 — Cybersécurité &amp; Cloud</div>
+      <div class="edu-school">IPSSI · Paris</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">2024 — 2025</div>
+      <div class="edu-degree">Master 1 — Cybersécurité &amp; Cloud</div>
+      <div class="edu-school">IPSSI · Paris</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">2023 — 2024</div>
+      <div class="edu-degree">Licence — Admin. Sécurité Réseaux</div>
+      <div class="edu-school">IUC Douala</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">2020 — 2023</div>
+      <div class="edu-degree">BTS — Réseaux &amp; Télécommunications</div>
+      <div class="edu-school">IUE Bafoussam</div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0.4rem; bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+  .timeline-item { position: relative; margin-bottom: 2.5rem; }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.35rem; top: 0.4rem;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--navy);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  .timeline-date { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-light); margin-bottom: 0.4rem; }
+  .timeline-title { font-size: 1rem; font-weight: 600; color: #ffffff; }
+  .timeline-company { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem; }
+  .timeline-bullets { list-style: none; padding: 0; }
+  .timeline-bullets li {
+    font-size: 0.875rem; color: var(--text-muted);
+    padding: 0.2rem 0 0.2rem 1rem;
+    position: relative; font-weight: 300;
+  }
+  .timeline-bullets li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--accent); font-size: 0.75rem;
+  }
+  .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+  .edu-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+  }
+  .edu-year { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-light); margin-bottom: 0.5rem; }
+  .edu-degree { font-size: 0.95rem; font-weight: 600; color: #ffffff; margin-bottom: 0.3rem; }
+  .edu-school { font-size: 0.8rem; color: var(--text-muted); }
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+  @media (max-width: 768px) {
+    section { padding: 3rem 1.5rem; }
+  }
+</style>
